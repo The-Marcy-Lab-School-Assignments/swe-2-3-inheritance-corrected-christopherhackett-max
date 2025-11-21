@@ -15,7 +15,7 @@ In your own words, define what **inheritance** is in object-oriented programming
 
 ## Response 1
 
----
+**Inheritance** in object-orientend programming is when a **parent class**/**superclass** passes characteristics (properties or methods) down to another class, its **child class** or **subclass**. Some of the benefits of using inheritance are, reusability, organization, and code structure. When a subclass **inherits** a property or method from its superclass, it uses them as if it was their own. Meaning the amount of code you need to write and keep up is reduced. Inheritance creates a clear class **hierarchy** that reflects real-world relationships, making the code easier to understand and maintain.
 
 ## Prompt 2
 
@@ -39,9 +39,13 @@ const rex = new Puppy();
 
 Explain what happens when `rex.eat()` is invoked. In your answer, describe the role of **inheritance** and the **prototype chain**.
 
-## Response 3
+## Response 2
 
---- 
+Rex is an instance of the ``Puppy`` class which **inherits** methods like ``bark()`` from the ``Dog`` class. The dog class inherits the ``eat()`` method from the ``Animal`` class. So when ``rex.eat()`` is invoked, Javascript uses the **prototype chain** to find where the eat method is defined.
+
+``Puppy`` --> ``Dog`` --> ``Animal``
+
+Javascript doesn't find the eat method in the puppy class so it then searches in the dog class, when is doesn't find it in the dog class it searches in the animal class where it does find the eat method.
 
 ## Prompt 3
 
@@ -60,15 +64,20 @@ class Employee {
 
 class Manager extends Employee {
   constructor(name, salary, department) {
-    // YOUR CODE HERE
+    super(name, salary);
+    this.department = department;
   }
   getDetails() {
-    // YOUR CODE HERE - should include both the Employee details 
-    // AND the department info
+  return `${super.getDetails()} working in ${this.department}`;
   }
 }
+
 ```
 
 Complete the `Manager` class by filling in the `constructor` and `getDetails` methods. Explain why you need to use `super` in each method and what would happen if you didn't use it.
 
 ## Response 3
+
+You use **super** inside a subclass to access the parent class’s constructor or methods.
+In the ``Manager`` constructor, ``super(name, salary)`` must run before accessing ``this``, or JavaScript will throw a **ReferenceError** because the ``Employee`` initialization hasn’t happened.
+In ``getDetails()``, calling ``super.getDetails()`` lets you reuse the getDetails method fromn the Employee class and extend from it, you’d need to re-code the enitre method otherwise.
